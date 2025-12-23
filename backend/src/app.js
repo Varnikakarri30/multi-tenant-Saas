@@ -9,6 +9,8 @@ const authRoutes = require("./routes/authRoutes");
 app.use("/api/auth", authRoutes);
 const projectRoutes = require("./routes/projectRoutes");
 app.use("/api/projects", projectRoutes);
+const taskRoutes = require("./routes/taskRoutes");
+app.use("/api/tasks", taskRoutes);
 
 // Health check (VERY IMPORTANT FOR EVALUATION)
 app.get("/health", (req, res) => {

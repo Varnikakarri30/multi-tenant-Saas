@@ -5,6 +5,7 @@ const sequelize = require("./src/config/db");
 require("./src/models/Tenant");
 require("./src/models/User");
 require("./src/models/Project");
+require("./src/models/Task");
 
 const PORT = process.env.PORT || 5001;
 
@@ -20,3 +21,4 @@ const PORT = process.env.PORT || 5001;
     console.error("Startup error:", err);
   }
 })();
+
