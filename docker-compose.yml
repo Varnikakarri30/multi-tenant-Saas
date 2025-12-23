@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  database:
+    image: postgres:15
+    container_name: database
+    environment:
+      POSTGRES_DB: saasdb
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    container_name: backend
+    environment:
+      PORT: "5001"
+      DB_HOST: database
+      DB_USER: admin
+      DB_PASSWORD: admin123
+      DB_NAME: saasdb
+      JWT_SECRET: supersecretkey
+    ports:
+      - "5001:5001"
+    depends_on:
+      - database
+
+volumes:
+  pgdata:
