@@ -5,6 +5,8 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+const authRoutes = require("./routes/authRoutes");
+app.use("/api/auth", authRoutes);
 
 // Health check (VERY IMPORTANT FOR EVALUATION)
 app.get("/health", (req, res) => {
