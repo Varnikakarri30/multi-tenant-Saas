@@ -1,9 +1,22 @@
 require("dotenv").config();
 const app = require("./src/app");
 
-// Use macOS-safe port
+const sequelize = require("./src/config/db");
+require("./src/models/Tenant");
+require("./src/models/User");
+require("./src/models/Project");
+
 const PORT = process.env.PORT || 5001;
 
-app.listen(PORT, () => {
-  console.log(`Backend running on port ${PORT}`);
-});
+(async () => {
+  try {
+    await sequelize.sync();
+    console.log("Database synced");
+
+    app.listen(PORT, () => {
+      console.log(`Backend running on port ${PORT}`);
+    });
+  } catch (err) {
+    console.error("Startup error:", err);
+  }
+})();
